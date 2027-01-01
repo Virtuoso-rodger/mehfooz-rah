@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && userDoc().role == 'admin'; }
+
+    // Users can create and edit their own profile, but never make themselves admin.
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create: if isSelf(uid) && request.resource.data.role in ['rider', 'driver'];
+      allow update: if (isSelf(uid) && request.resource.data.role == resource.data.role) || isAdmin();
+    }
+
+    // A driver may create their record only as "pending" and may not change their own status.
+    // Only admins approve, reject, suspend or ban.
+    match /drivers/{uid} {
+      allow read: if signedIn();
+      allow create: if isSelf(uid) && request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+        || (isSelf(uid)
+            && (request.resource.data.status == resource.data.status
+                || (resource.data.status == 'rejected' && request.resource.data.status == 'pending'))
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['faceEmbedding', 'strikes', 'ratingAvg']));
+    }
+
+    match /routeRequests/{id} {
+      allow create: if signedIn() && request.resource.data.riderId == request.auth.uid;
+      allow read, update: if signedIn() && (resource.data.riderId == request.auth.uid || isAdmin());
+    }
+
+    match /routes/{id} {
+      allow read: if signedIn() && (resource.data.riderId == request.auth.uid
+                                   || resource.data.driverId == request.auth.uid
+                                   || isAdmin());
+      allow create: if signedIn() && request.resource.data.riderId == request.auth.uid;
+      allow update: if isAdmin();
+    }
+
+    // Increment 3–4 collections: locked to admins until their features are built.
+    match /{collection}/{id} {
+      allow read, write: if isAdmin() && collection in ['trips', 'ratings', 'strikes', 'complaints'];
+    }
+  }
+}

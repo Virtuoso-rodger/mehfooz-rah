@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Mehfooz Rah",
+    "slug": "mehfooz-rah",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "pk.mehfoozrah.app",
+      "googleServicesFile": "./google-services.json",
+      "permissions": ["ACCESS_FINE_LOCATION", "CAMERA"],
+      "config": {
+        "googleMaps": { "apiKey": "YOUR_GOOGLE_MAPS_ANDROID_KEY" }
+      }
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      ["expo-build-properties", { "android": { "minSdkVersion": 26 } }],
+      ["expo-image-picker", { "cameraPermission": "Mehfooz Rah needs the camera to photograph your documents." }],
+      ["expo-location", { "locationWhenInUsePermission": "Mehfooz Rah uses your location to find nearby drivers." }]
+    ]
+  }
+}

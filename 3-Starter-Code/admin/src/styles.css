@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #131b2a; background: #f2f0eb; }
+button { cursor: pointer; padding: 8px 14px; border-radius: 6px; border: 1px solid #ccc; background: #fff; }
+input { padding: 8px 10px; border-radius: 6px; border: 1px solid #ccc; }
+.pad { padding: 24px; }
+.muted { color: #666; }
+.error { color: #b00020; }
+
+.login { max-width: 320px; margin: 15vh auto; display: flex; flex-direction: column; gap: 10px; }
+
+.layout { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; background: #131b2a; color: #fff; }
+aside { padding: 16px; border-right: 1px solid #ddd; background: #fff; }
+aside h2 { font-size: 15px; }
+.item { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+.item.active { border-color: #c2185b; }
+main { padding: 24px; }
+
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+.docs img, .missing { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; background: #ddd; }
+.missing { display: flex; align-items: center; justify-content: center; color: #b00020; }
+figure { margin: 0; }
+figcaption { font-size: 13px; margin-top: 4px; }
+
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.approve { background: #16736f; color: #fff; border: none; }
+.reject { background: #b00020; color: #fff; border: none; }
