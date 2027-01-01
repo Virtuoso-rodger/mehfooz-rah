@@ -1,0 +1,599 @@
+/* ===== Colours, fonts and light/dark mode (change colours here) ===== */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f2f0eb, #0e1320);
+  --card: light-dark(#fbfaf7, #182033);
+  --ink: light-dark(#131b2a, #eef1f7);
+  --mut: light-dark(#4a5568, #a9b3c6);
+  --line: light-dark(#e2ded6, #2b3550);
+  --navy: #131b2a;
+  --pri: light-dark(#131b2a, #e9ecf3);
+  --onpri: light-dark(#fbfaf7, #131b2a);
+  --teal: light-dark(#16736f, #4fc1b9);
+  --tealbg: light-dark(#d7efec, #173a39);
+  --pink: light-dark(#c2185b, #f06a9d);
+  --pinkbg: light-dark(#fce8f0, #3a1828);
+  --amber: #f2a33a;
+  --warn: light-dark(#7a4a0b, #f2c27a);
+  --warnbg: light-dark(#fff4e3, #3a2c14);
+  --bad: light-dark(#a3122c, #ff8a96);
+  --badbg: light-dark(#fbe4e6, #3a1820);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ===== Base page, text, buttons and inputs ===== */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+h3 {
+  font-size: 16px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-size: 16px;
+}
+button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ===== Turn animations off for people who ask for less motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Top bar: logo and Home / Rider / Driver / Admin links ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: #f2f0eb;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  color: inherit;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #c2185b;
+  display: grid;
+  place-items: center;
+}
+header nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+header nav a,
+header button {
+  color: #f2f0eb;
+  background: none;
+  border: 2px solid #2c3854;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+header nav a.on {
+  background: #f2a33a;
+  color: #131b2a;
+  border-color: #f2a33a;
+}
+
+/* ===== Button colours: .p dark, .k pink, .t teal, .r red, .ghost plain ===== */
+.p {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: transparent;
+}
+.k {
+  background: var(--pink);
+  color: #fff;
+  border-color: transparent;
+}
+.t {
+  background: var(--teal);
+  color: #fff;
+  border-color: transparent;
+}
+.r {
+  background: var(--bad);
+  color: #fff;
+  border-color: transparent;
+}
+.ghost {
+  background: none;
+  border-color: transparent;
+  color: var(--mut);
+}
+
+/* ===== Layout helpers: .col stacks items, .row puts them side by side ===== */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== Card boxes ===== */
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.m {
+  color: var(--mut);
+  font-size: 14px;
+}
+.s {
+  font-size: 13px;
+}
+
+/* ===== Small coloured labels (Verified, Pending, strikes) ===== */
+.tag {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.ok {
+  background: var(--tealbg);
+  color: var(--teal);
+}
+.wn {
+  background: var(--warnbg);
+  color: var(--warn);
+}
+.bd {
+  background: var(--badbg);
+  color: var(--bad);
+}
+.pk {
+  background: var(--pinkbg);
+  color: var(--pink);
+}
+
+/* ===== Page width ===== */
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding: 20px 16px 40px;
+}
+
+/* ===== Pop-up message at the bottom ===== */
+#toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #131b2a;
+  color: #f2f0eb;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: none;
+  z-index: 9;
+  box-shadow: 0 6px 24px #0004;
+}
+.note {
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+  margin-top: 8px;
+}
+main a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== HOME PAGE: banner, app cards, five demo steps ===== */
+.hero {
+  background: var(--navy);
+  color: #f2f0eb;
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: center;
+}
+.hero p {
+  color: #b8c2d3;
+  font-size: 17px;
+  max-width: 60ch;
+}
+.apps {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 18px;
+}
+.apps a {
+  text-decoration: none;
+  color: inherit;
+}
+.apps .card {
+  height: 100%;
+}
+.steps {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  counter-reset: s;
+}
+.steps div {
+  counter-increment: s;
+}
+.steps div::before {
+  content: counter(s);
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* ===== PHONE FRAME used by the rider and driver apps ===== */
+.phone {
+  width: 390px;
+  max-width: 100%;
+  height: 800px;
+  margin: 0 auto;
+  border: 10px solid #0b0f19;
+  border-radius: 46px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 50px #0003;
+}
+.scr {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+}
+.scr > * {
+  flex-shrink: 0;
+}
+
+/* ===== Bottom tabs inside the phone ===== */
+.tabs {
+  display: flex;
+  border-top: 2px solid var(--line);
+  background: var(--card);
+}
+.tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  font-size: 13px;
+  color: var(--mut);
+  min-height: 58px;
+}
+.tabs .on {
+  color: var(--ink);
+  box-shadow: inset 0 3px var(--pink);
+}
+
+/* ===== OTP code boxes on the login screen ===== */
+.otp {
+  display: flex;
+  gap: 8px;
+}
+.otp span {
+  flex: 1;
+  height: 54px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ===== Gender buttons, weekday buttons, big choice buttons ===== */
+.pill {
+  display: flex;
+  gap: 8px;
+}
+.pill button {
+  flex: 1;
+}
+.days {
+  display: flex;
+  gap: 5px;
+}
+.days button {
+  flex: 1;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.choice {
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 72px;
+}
+.choice b {
+  display: block;
+  font-size: 16px;
+}
+.choice span {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ===== Driver cards in search results (round initials) ===== */
+.av {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+.av.f {
+  background: var(--pinkbg);
+  color: var(--pink);
+}
+.av.mm {
+  background: var(--tealbg);
+  color: var(--teal);
+}
+.drv {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 12px 14px;
+}
+.drv .info {
+  flex: 1;
+}
+.drv .info b {
+  display: block;
+}
+
+/* ===== Driver status steps (dots) ===== */
+.lad div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.lad div:first-child {
+  border-top: 0;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mut);
+  flex: none;
+}
+.dot.on {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+/* ===== Trip progress: On the way / Picked up / Dropped off ===== */
+.chips {
+  display: flex;
+  gap: 6px;
+}
+.chips span {
+  flex: 1;
+  text-align: center;
+  padding: 7px 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px solid var(--line);
+}
+.chips .on {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* ===== Map ===== */
+svg.map {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  background: light-dark(#e4e9e4, #1b2a2a);
+}
+
+/* ===== Face check screen ===== */
+.ov {
+  position: absolute;
+  inset: 0;
+  background: #0b0f19f2;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+}
+.face {
+  width: 200px;
+  height: 250px;
+  border: 5px solid #f2a33a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 800;
+}
+.face.ok {
+  border-color: #4fc1b9;
+}
+.banner {
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+/* ===== Pink Cab theme (pink borders when Pink Cab is on) ===== */
+body.pinkmode {
+  --line: light-dark(#f3b8cf, #5a2a40);
+}
+body.pinkmode .tabs .on {
+  box-shadow: inset 0 3px var(--pink);
+}
+
+/* ===== ADMIN PORTAL: side list, numbers, document tiles ===== */
+.admin {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side button {
+  text-align: left;
+}
+.side .on {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: transparent;
+}
+.adm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+}
+.adm > .side {
+  flex: 1 1 200px;
+  max-width: 240px;
+}
+.adm > .main {
+  flex: 999 1 560px;
+}
+.kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.kpis b {
+  display: block;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.docs {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.doc {
+  height: 110px;
+  border-radius: 12px;
+  background: light-dark(#e9e6df, #222b40);
+  display: grid;
+  place-items: center;
+}
+.two {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}

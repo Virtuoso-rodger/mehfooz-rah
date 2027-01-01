@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mehfooz Rah prototype</title>
+    <meta
+      name="claude:search"s
+      content="Clickable prototype of Mehfooz Rah, a monthly pick-and-drop service with verified drivers. Switch between the rider app, the driver app and the admin web portal: sign in with a phone code, apply as a driver, approve documents, run a face check, book a route with Pink Cab and follow the trip live. Uses sample data."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home"
+        ><span class="logo"
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fbfaf7"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />
+            <path d="M9 12l2 2 4-4" /></svg></span
+        >Mehfooz Rah</a
+      >
+      <nav id="nav" aria-label="Apps"></nav>
+      <button data-a="reset">Reset demo</button>
+    </header>
+    <main id="app"></main>
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
